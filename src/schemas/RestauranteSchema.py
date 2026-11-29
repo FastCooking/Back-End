@@ -2,9 +2,13 @@ import re
 import uuid
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
-from src.schemas.UsuarioSchema import FuncaoUsuario, validar_cpf, validar_senha_forte
 
-from src.schemas.UsuarioSchema import UsuarioResponse
+from src.schemas.UsuarioSchema import (
+    FuncaoUsuario,
+    UsuarioResponse,
+    validar_cpf,
+    validar_senha_forte,
+)
 
 
 def validar_cnpj(cnpj: str) -> str:
