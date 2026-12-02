@@ -116,8 +116,16 @@ def executar_migracoes_seguras(db: Session | None = None) -> None:
                 text("""
                     SELECT (
                         EXISTS (
-                            SELECT 1 FROM information_schema.columns
-                            WHERE table_name = 'Pedido' AND column_name = 'desconto'
+                            SELECT 1 FROM information_schema.tables
+                            WHERE table_name = 'Usuarios'
+                        )
+                        AND EXISTS (
+                            SELECT 1 FROM information_schema.tables
+                            WHERE table_name = 'Sessao'
+                        )
+                        AND EXISTS (
+                            SELECT 1 FROM information_schema.tables
+                            WHERE table_name = 'Entrega'
                         )
                         AND EXISTS (
                             SELECT 1 FROM information_schema.tables
@@ -126,6 +134,10 @@ def executar_migracoes_seguras(db: Session | None = None) -> None:
                         AND EXISTS (
                             SELECT 1 FROM information_schema.tables
                             WHERE table_name = 'AuditoriaCancelamentoItem'
+                        )
+                        AND EXISTS (
+                            SELECT 1 FROM information_schema.columns
+                            WHERE table_name = 'Pedido' AND column_name = 'desconto'
                         )
                         AND EXISTS (
                             SELECT 1 FROM information_schema.columns
